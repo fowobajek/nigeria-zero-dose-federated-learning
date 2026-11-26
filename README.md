@@ -27,3 +27,11 @@ Table_primary_contrast.csv contains the paired 2024 difference, its percentile i
 R/survey.R prepares the population, outcome, predictors and survey frame. R/models.R implements preprocessing, model training and performance measurement. R/analysis.R runs model selection, evaluation, ensemble refitting and the matched-update analysis. R/reporting.R writes aggregate tables and figures. The calibration figure can also be generated directly from the published aggregate primary_calibration.csv using plot_calibration.R. No survey coordinates are required because state labels define the simulated clients.
 
 The supplementary code archive supplied with the article provides a copy independently of access to this private repository.
+
+## Reproduce the three manuscript figures
+
+Extract S1 Data into a directory, then run the following command from the repository root. This step uses aggregate survey results and requires ggplot2 and an R build with Cairo graphics support.
+
+    Rscript plot_study_figures.R /path/to/extracted/S1_Data /path/to/figures
+
+Fig1.tif shows cohort selection, Fig2.tif shows the 37 state-level client sizes in four surveys, and Fig3.tif shows grouped calibration for six models. The three files are 600 dpi LZW-compressed TIFFs. The analysis entry point also produces an earlier single-figure calibration export named Fig1.tif in its own working directory. Use a separate publication figure directory for the three numbered figures.
